@@ -204,4 +204,9 @@ section>.button{margin-top:36px}
 .tp-card figcaption b{font-weight:500;color:var(--fg)}
 .tp-card figcaption a{border-bottom:1px solid var(--line)}.tp-card figcaption a:hover{color:var(--fg);border-color:var(--fg)}
 @media (max-width:700px){.tp-grid{grid-template-columns:1fr}}
+.films-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px;margin-top:28px}
+.films-wide figure{margin:0}.films-wide video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:4px;background:#161411;object-fit:cover}
+.films-wide figcaption{margin-top:12px;font-size:15px;color:var(--soft);line-height:1.5}
+.films-wide b{display:block;font:400 19px/1.35 var(--serif);color:var(--fg)}
+@media (max-width:600px){.films-wide{grid-template-columns:1fr;gap:28px}}
 /* /trustpilot */
