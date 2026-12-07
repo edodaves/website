@@ -23,6 +23,7 @@
       const out = await r.json().catch(() => ({}));
       if (!r.ok || String(out.success) !== 'true') throw new Error(out.message || r.status);
       form.reset();
+      if (window.umami) umami.track('contact-sent', { interest: data.interest || '' });
       status.textContent = 'Thank you, your message is in. I’ll reply within 48 hours.';
     } catch (_) {
       status.textContent = failed;

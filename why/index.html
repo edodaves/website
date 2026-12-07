@@ -58,33 +58,53 @@ figure{max-width:880px;margin:clamp(48px,7vw,72px) auto;padding-inline:24px}
 .video::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,9,.1),rgba(10,10,9,.34))}
 .video::after{content:"";position:absolute;z-index:2;left:18px;bottom:18px;width:52px;height:52px;border-radius:50%;background:rgba(10,10,9,.66) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ece6db' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/24px no-repeat}
 .video.on::before,.video.on::after{display:none}
+.video mux-video{position:absolute;inset:0;width:100%;height:100%;--media-object-fit:contain;background:#000}
+.video.on.paused::before,.video.on.paused::after{display:block}.video.on.paused::before{z-index:2}.video.on.paused::after{z-index:3}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;height:4px;background:rgba(236,230,219,.18)}
+.vp-bar i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s linear}
+.vp-fs{position:absolute;right:10px;bottom:14px;z-index:4;width:36px;height:36px;padding:0;border:0;border-radius:50%;cursor:pointer;opacity:.75;background:rgba(10,10,9,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece6db' stroke-width='2'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'/%3E%3C/svg%3E") center/18px no-repeat}
+.vp-fs:hover{opacity:1}.video:fullscreen{border-radius:0;aspect-ratio:auto}.video:-webkit-full-screen{border-radius:0;aspect-ratio:auto}
+.pf-films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:1.3em}
+.pf-films figure{margin:0;padding:0;max-width:none}.pf-films video{display:block;width:100%;aspect-ratio:9/16;height:auto;border-radius:4px;background:#161411;object-fit:cover}
+.pf-films figcaption{margin-top:8px;padding:0;font:300 13px/1.45 var(--sans);color:var(--muted)}.pf-films b{display:block;font:400 17px/1.3 var(--serif);color:var(--fg)}
+.pf-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px;margin-top:28px}
+.pf-covers a{border:0;color:inherit}.pf-covers img{display:block;width:100%;height:auto;border-radius:4px;background:#161411}
+.pf-covers b{display:block;margin-top:8px;font:400 17px/1.3 var(--serif);color:var(--fg)}.pf-covers span{display:block;margin-top:2px;font:300 13px/1.45 var(--sans);color:var(--muted)}
+.pf-covers a:hover b{color:var(--gold)}.pf-all{margin-top:1.2em}
+.pf-label{margin-top:28px;font:300 13px/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pf-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-top:12px}
+.pf-wide figure{margin:0;padding:0;max-width:none}.pf-wide video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:4px;background:#161411;object-fit:cover}
+.pf-wide figcaption{margin-top:8px;padding:0;font:300 13px/1.45 var(--sans);color:var(--muted)}.pf-wide b{display:block;font:400 17px/1.3 var(--serif);color:var(--fg)}
+@media (max-width:600px){.pf-wide{grid-template-columns:1fr;gap:22px}}
+@media (max-width:600px){.pf-films{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.pf-covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 figcaption a{border-bottom:1px solid var(--muted);padding-bottom:1px}figcaption a:hover{color:var(--fg)}
 figcaption{font:300 14px/1.6 var(--sans);color:var(--muted);margin-top:12px}
 .end{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
 .end p:first-child{color:var(--fg)}
 .small{font:300 14px/1.65 var(--sans);color:var(--muted)}.body .small{margin-top:28px}
-.go{margin-top:1.3em}.body .go a{font-size:24px;font-style:italic;color:var(--fg);border-color:var(--gold);padding:8px 0 4px}
+.go{margin-top:1.3em}.cta-top{margin-top:-8px}.cta-top .go{margin-top:0}.cta-top .go a{font-size:24px;font-style:italic;color:var(--fg);border-bottom:1px solid var(--gold);padding:8px 0 4px}.cta-top .go a:hover{color:var(--fg)}.cta-top .small{margin-top:4px}.body .go a{font-size:24px;font-style:italic;color:var(--fg);border-color:var(--gold);padding:8px 0 4px}
 footer{margin-top:clamp(80px,10vw,120px)}footer div{max-width:1100px;margin:0 auto;padding:20px 24px max(24px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;font:300 14px/1.6 var(--sans);color:var(--muted);align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:44px}footer a:hover{color:var(--fg)}
 @media (max-width:600px){body{font-size:19px}.first{font-size:22px}figure{padding-inline:0}.video{border-radius:0}figcaption{padding-inline:24px}h2{font-size:27px}}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d77e8e9c-7fba-4bb4-a007-fe0106f4d177" data-domains="edodaves.com,www.edodaves.com,map.edodaves.com,diagnostic.edodaves.com"></script>
 </head>
 <body>
-<div class="top"><a href="/">Edo Daves</a><a class="calllink" data-book href="#call">The call</a></div>
+<div class="top"><a href="/">Edo Daves</a><a class="calllink" data-book href="/call" data-umami-event="book-click" data-umami-event-from="why-top">The call</a></div>
 <main>
 <article>
 <div class="col">
 <h1>Why you know what to do, <em>and still don&rsquo;t do it</em></h1>
 <p class="by">Edo Daves, on Neural Recoding</p>
+</div>
+<figure><div class="video" role="button" tabindex="0" aria-label="Play: How to remove any limiting belief that makes growth impossible"><img src="/why/video-poster.jpg" alt="" width="1920" height="1080"></div><figcaption>How to remove any limiting belief that makes growth impossible. 10 minutes.</figcaption></figure>
+<div class="col">
+<div class="cta-top" data-book><p class="go"><a href="/call" data-umami-event="book-click" data-umami-event-from="why-video">Request the Identity Breakdown</a></p><p class="small">A free 45-minute call with Edo, by approval.</p></div>
 <div class="body">
 <p class="first">You think you need a better offer. A better system. Something you don&rsquo;t have yet. So you hire a coach, take a course, change the plan, and the ceiling doesn&rsquo;t move.</p>
 <p>Meanwhile someone with the same information, sometimes the same mentor, gets further. It&rsquo;s easy to call that discipline. It usually isn&rsquo;t.</p>
 <p>There are two kinds of learning at work. One keeps facts: every book, podcast and plan goes there. The other keeps patterns, built from what you lived and the people around you. When you know the move and don&rsquo;t make it, you&rsquo;ve been updating the wrong one.</p>
-</div>
-</div>
-<figure><div class="video" role="button" tabindex="0" aria-label="Play: How to remove any limiting belief that makes growth impossible"><img src="/why/video-poster.jpg" alt="" width="1920" height="1080"></div><figcaption>How to remove any limiting belief that makes growth impossible. 10 minutes. <a data-book href="#call">Skip to the call</a></figcaption></figure>
-<div class="col"><div class="body" style="margin-top:0">
-<h2 style="margin-top:0">You didn&rsquo;t choose it</h2>
+<h2>You didn&rsquo;t choose it</h2>
 <p>Behavior comes from emotion. Under the emotion there is a belief, and under the belief there is an identity: the version of you that shows up every day. Beliefs work like tinted glasses. You see what your past taught you to see.</p>
 <p class="pull">Most limits come from coded beliefs about who you are, not from a lack of skill or strategy.</p>
 <h2>Where it shows up</h2>
@@ -94,13 +114,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer a:hover{c
 <p>Neural Recoding is built on that principle. It is grounded in neuroscience and cognitive behavioral therapy, and it is done 1:1, with founders whose growth has hit an identity-level ceiling.</p>
 <h2>What changed for others</h2>
 <p><a href="https://www.instagram.com/p/DfDGritDTx4/" target="_blank" rel="noopener">Steve Rus</a> grew his business 40x in 120 days. <a href="https://www.instagram.com/p/DfDEpUFDeXb/" target="_blank" rel="noopener">Nickolas Lazarev</a> went from 2k a month to 70k in five months. <a href="https://www.instagram.com/p/DfDH18DDQp0/" target="_blank" rel="noopener">Danny Fresko</a> went from 1.5k to 21k a month in 120 days. <a href="https://www.instagram.com/p/DfDSsmhDZ2R/" target="_blank" rel="noopener">Robin Suc</a> went from 0 to 23k in three weeks.</p>
+<div class="pf-films"><figure><video controls playsinline preload="none" poster="/assets/testimonials/steve.jpg" aria-label="Steve, client story"><source src="/assets/testimonials/steve.mp4" type="video/mp4"></video><figcaption><b>Steve</b>From $500 in December to $21k in March</figcaption></figure><figure><video controls playsinline preload="none" poster="/assets/testimonials/oliver.jpg" aria-label="Oliver, client story"><source src="/assets/testimonials/oliver.mp4" type="video/mp4"></video><figcaption><b>Oliver</b>&ldquo;Last week I made 25k.&rdquo; Five months after 500&nbsp;&euro; in the bank</figcaption></figure><figure><video controls playsinline preload="none" poster="/assets/testimonials/niki.jpg" aria-label="Nicky, client story"><source src="/assets/testimonials/niki.mp4" type="video/mp4"></video><figcaption><b>Nicky</b>&ldquo;Every single time, my business has exponentially increased.&rdquo;</figcaption></figure><figure><video controls playsinline preload="none" poster="/assets/testimonials/yanis.jpg" aria-label="Yanis, client story"><source src="/assets/testimonials/yanis.mp4" type="video/mp4"></video><figcaption><b>Yanis</b>50,000 views in 10 days</figcaption></figure></div><p class="pf-label">At the Dubai mastermind</p><div class="pf-wide"><figure><video controls playsinline preload="none" poster="/assets/testimonials/dubai-aziz.jpg" aria-label="Aziz, Dubai mastermind"><source src="/assets/testimonials/dubai-aziz.mp4" type="video/mp4"></video><figcaption><b>Aziz</b>&ldquo;This was one of the best investments ever.&rdquo;</figcaption></figure><figure><video controls playsinline preload="none" poster="/assets/testimonials/dubai-jimmy.jpg" aria-label="Jimmy, Dubai mastermind"><source src="/assets/testimonials/dubai-jimmy.mp4" type="video/mp4"></video><figcaption><b>Jimmy</b>&ldquo;We&rsquo;re only limited by our own minds.&rdquo;</figcaption></figure><figure><video controls playsinline preload="none" poster="/assets/testimonials/dubai-dusan.jpg" aria-label="Dusan, Dubai mastermind"><source src="/assets/testimonials/dubai-dusan.mp4" type="video/mp4"></video><figcaption><b>Dusan</b>&ldquo;Meeting people who are bigger than me, getting that drive.&rdquo;</figcaption></figure><figure><video controls playsinline preload="none" poster="/assets/testimonials/dubai-vojta.jpg" aria-label="Vojta, Dubai mastermind"><source src="/assets/testimonials/dubai-vojta.mp4" type="video/mp4"></video><figcaption><b>Vojta</b>&ldquo;The circle in my country&hellip; it wasn&rsquo;t enough. I just wanted to level up the circle.&rdquo;</figcaption></figure></div><div class="pf-covers"><a href="https://www.instagram.com/p/DfDEpUFDeXb/" target="_blank" rel="noopener"><img src="/assets/results/nickolas-lazarev.webp" alt="Nickolas Lazarev, client result" width="720" height="960" loading="lazy"><b>Nickolas Lazarev</b><span>From 2k/mo to 70k/mo in 5 months</span></a><a href="https://www.instagram.com/p/DfDH18DDQp0/" target="_blank" rel="noopener"><img src="/assets/results/danny-fresko.webp" alt="Danny Fresko, client result" width="720" height="960" loading="lazy"><b>Danny Fresko</b><span>From 1.5k/mo to 21k/mo in 120 days</span></a><a href="https://www.instagram.com/p/DfDITMXjTEd/" target="_blank" rel="noopener"><img src="/assets/results/oliver-gazo.webp" alt="Oliver Gazo, client result" width="720" height="960" loading="lazy"><b>Oliver Gazo</b><span>From $500/mo to $25k/week in 5 months</span></a><a href="https://www.instagram.com/p/DfDGritDTx4/" target="_blank" rel="noopener"><img src="/assets/results/steve-rus.webp" alt="Steve Rus, client result" width="720" height="960" loading="lazy"><b>Steve Rus</b><span>40x his business in 120 days</span></a><a href="https://www.instagram.com/p/DfDSsmhDZ2R/" target="_blank" rel="noopener"><img src="/assets/results/robin-suc.webp" alt="Robin Suc, client result" width="720" height="960" loading="lazy"><b>Robin Suc</b><span>From 0 to 23k in 3 weeks</span></a><a href="https://www.instagram.com/p/DfDG3TMjZVj/" target="_blank" rel="noopener"><img src="/assets/results/pedro-simoes.webp" alt="Pedro Simoes, client result" width="720" height="960" loading="lazy"><b>Pedro Simoes</b><span>From 0 to 5k/mo in 90 days</span></a></div><p class="pf-all"><a href="/results.html" data-umami-event="results-click" data-umami-event-from="why">See every client result</a></p>
 <p class="small">Their results, not a promise of yours.</p>
 <div class="end" id="call">
 <p>Think of the thing you&rsquo;ve known you needed to do for the last two or three months. Not the one you don&rsquo;t know how to do. The one you do.</p>
 <div data-book>
 <p style="margin-top:1.15em">If you want to look at what is in the way, there is the Identity Breakdown: 45 minutes with Edo, testing whether the belief you found is the real one, what keeps it alive and what evidence would break it. You leave knowing what to work on first, and whether working together makes sense.</p>
-<p class="go"><a href="https://booking.edodaves.com/identity-breakdown">Request the Identity Breakdown</a></p>
-<p class="small">Free, by approval: Edo reviews each request. This is performance work, not medical or psychological treatment. <a href="https://diagnostic.edodaves.com/">Haven&rsquo;t taken the diagnostic?</a></p>
+<p class="go"><a href="/call" data-umami-event="book-click" data-umami-event-from="why">Request the Identity Breakdown</a></p>
+<p class="small">Free, by approval: Edo reviews each request. This is performance work, not medical or psychological treatment. <a href="https://map.edodaves.com/" data-umami-event="diagnostic-click" data-umami-event-from="why">Don&rsquo;t have your Identity Map yet?</a></p>
 </div>
 <div data-booked hidden><p style="margin-top:1.15em">Bring that one to the call.</p><p class="small">This is performance work, not medical or psychological treatment.</p></div>
 </div>
@@ -113,7 +134,7 @@ var q=new URLSearchParams(location.search),a=q.get('area'),el=['money','executio
 if(el)el.parentNode.prepend(el);
 if(q.get('read')==='1')document.querySelectorAll('[data-book]').forEach(function(e){e.hidden=true});
 if(q.get('booked')==='1'){document.querySelectorAll('[data-book]').forEach(function(e){e.hidden=true});document.querySelectorAll('[data-booked]').forEach(function(e){e.hidden=false});}
-var v=document.querySelector('.video');v.addEventListener('click',function(){if(v.classList.contains('on'))return;v.classList.add('on');var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/N8pbVgNa-70?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='How to remove any limiting belief that makes growth impossible';v.append(f);});
+var v=document.querySelector('.video');v.addEventListener('click',function(){if(v.classList.contains('on'))return;v.classList.add('on');window.umami&&umami.track('video-play',{page:'why'});var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/N8pbVgNa-70?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='How to remove any limiting belief that makes growth impossible';v.append(f);});
 v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();v.click();}});
 })();</script>
 </body>
