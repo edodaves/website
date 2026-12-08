@@ -99,19 +99,19 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer a:hover{c
 <h1>Your request <em>is in</em></h1>
 <p class="by">Identity Breakdown · 45 minutes with Edo Daves</p>
 <div class="body">
-<p class="first">Edo reviews every request personally. When yours is approved, the confirmation and the call link arrive by email.</p>
+<p class="first">Edo reviews every request personally, usually within a few hours. When yours is approved, the confirmation and the call link arrive by email.</p>
 <p>Until then, three things make the 45 minutes count.</p>
 </div>
 </div>
-<figure><div class="video" role="button" tabindex="0" aria-label="Play: How to remove any limiting belief that makes growth impossible"><img src="/why/video-poster.jpg" alt="" width="1920" height="1080"></div><figcaption>How to remove any limiting belief that makes growth impossible. 10 minutes. Watch it before the call.</figcaption></figure>
+<figure><div class="video" role="button" tabindex="0" aria-label="Play: A message from Edo before your call"><img src="/booked/booked-poster.jpg" alt="" width="1920" height="1080"></div><figcaption>A message from Edo before your call. Watch it before the call.</figcaption></figure>
 <div class="col"><div class="body" style="margin-top:0">
 <ol class="steps" style="margin-top:0">
-<li><h3>Watch the video</h3><p>It explains what the call works on: why knowing the move and making it are two different things. You&rsquo;ll recognize your own pattern faster on the call.</p></li>
-<li><h3>Bring one thing</h3><p>The thing you&rsquo;ve known you needed to do for the last two or three months. Not the one you don&rsquo;t know how to do. The one you do. Write it down before the call.</p></li>
+<li><h3>Watch the video</h3><p>A minute from Edo on what the call covers and the two things he asks of you. The list below is there so you don&rsquo;t have to remember them.</p></li>
+<li><h3>Bring one thing</h3><p>The one thing you think is stopping you. Usually it&rsquo;s the move you&rsquo;ve known you needed to make for the last two or three months: not the one you don&rsquo;t know how to make, the one you do. Write it down before the call.</p></li>
 <li><h3>Get your Identity Map, if you haven&rsquo;t</h3><p>It maps the belief underneath in a few minutes, so the call starts from there instead of from zero. <a href="https://map.edodaves.com/?src=booked" data-umami-event="diagnostic-click" data-umami-event-from="booked">Get your Identity Map</a></p></li>
 </ol>
 <h2>On the day</h2>
-<p>Find somewhere quiet, with the full 45 minutes free. If something comes up, reschedule or cancel from the link in your email, so the slot can go to someone else.</p>
+<p>Find somewhere quiet, with the full 45 minutes free. If something comes up, reschedule or cancel from the link in your email, so the slot can go to someone else. A missed call without notice can&rsquo;t be booked again: the time is Edo&rsquo;s own, one to one, and it goes to people who show up.</p>
 <p>While you wait, <a href="/results.html" data-umami-event="results-click" data-umami-event-from="booked">founders who did the work</a> tell what changed, in their own words.</p>
 <p class="small">The email can take a moment, and sometimes lands in spam. This is performance work, not medical or psychological treatment.</p>
 </div></div>
@@ -119,7 +119,35 @@ footer a{display:inline-flex;align-items:center;min-height:44px}footer a:hover{c
 </main>
 <footer><div><span>© 2026 Edoardo Daves · P.IVA 02794270229</span><a href="https://www.instagram.com/edodvs/" target="_blank" rel="noopener">Instagram</a><a href="/">edodaves.com</a></div></footer>
 <script>(function(){
-var v=document.querySelector('.video');v.addEventListener('click',function(){if(v.classList.contains('on'))return;v.classList.add('on');window.umami&&umami.track('video-play',{page:'booked'});var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/N8pbVgNa-70?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='How to remove any limiting belief that makes growth impossible';v.append(f);});
+var v=document.querySelector('.video'),started=false,m=null,fill=null,ready=null,half=false;
+function load(){if(!ready)ready=new Promise(function(ok,no){var s=document.createElement('script');s.src='/js/mux-video-0.31.6.js';s.onload=ok;s.onerror=no;document.head.appendChild(s);});return ready;}
+(window.requestIdleCallback||function(f){setTimeout(f,2000)})(function(){load().catch(function(){});});
+function shown(p){return 1-Math.pow(1-Math.min(1,Math.max(0,p)),2);}
+function build(){
+  m=document.createElement('mux-video');
+  m.setAttribute('playback-id','D3nhBse2ZFsayW1k2358kIWykM7y35un2zHKV01QJWMY');m.setAttribute('playsinline','');m.setAttribute('disable-cookies','');
+  m.setAttribute('metadata-video-title','Booked');m.setAttribute('preload','auto');
+  var bar=document.createElement('div');bar.className='vp-bar';fill=document.createElement('i');bar.append(fill);
+  var fs=document.createElement('button');fs.type='button';fs.className='vp-fs';fs.setAttribute('aria-label','Full screen');
+  fs.addEventListener('click',function(e){e.stopPropagation();
+    if(document.fullscreenElement){document.exitFullscreen();return;}
+    if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();
+    else if(m.nativeEl&&m.nativeEl.webkitEnterFullscreen)m.nativeEl.webkitEnterFullscreen();});
+  v.append(m,bar,fs);
+  m.addEventListener('timeupdate',function(){var d=m.duration;if(!d||!isFinite(d))return;var p=m.currentTime/d;
+    fill.style.transform='scaleX('+shown(p)+')';if(!half&&p>=.5){half=true;window.umami&&umami.track('video-half',{page:'booked'});}});
+  m.addEventListener('play',function(){v.classList.remove('paused');});
+  m.addEventListener('pause',function(){v.classList.add('paused');});
+  m.addEventListener('ended',function(){fill.style.transform='scaleX(1)';v.classList.add('paused');window.umami&&umami.track('video-end',{page:'booked'});});
+}
+function go(retry){var r=m.play();if(r&&r.catch)r.catch(function(e){if(!retry&&e&&e.name==='AbortError'){m.addEventListener('canplay',function(){go(true);},{once:true});return;}window.__vpErr=e&&e.name;v.classList.add('paused');});}
+function fallback(){var f=document.createElement('iframe');f.src='https://player.mux.com/D3nhBse2ZFsayW1k2358kIWykM7y35un2zHKV01QJWMY?autoplay=true&accent-color=%23c9a96a&disable-cookies=true&metadata-video-title=Booked';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='A message from Edo before your call';v.append(f);}
+v.addEventListener('click',function(){
+  if(!started){started=true;v.classList.add('on');window.umami&&umami.track('video-play',{page:'booked'});
+    if(window.customElements&&customElements.get('mux-video')){build();go();return;}
+    load().then(function(){build();go();},fallback);return;}
+  if(!m)return;if(m.paused)go();else m.pause();
+});
 v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();v.click();}});
 })();</script>
 </body>
